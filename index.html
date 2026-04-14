@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Food Combo Recommender | Find Your Next Meal</title>
+    <meta name="description" content="Discover the best food combos within your budget and distance. Smart recommendations powered by real data.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">SmartFood.</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#recommendations">Recommendations</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Smart Food Combo <br><span style="color: var(--accent);">Recommender</span></h1>
+        <p>Enter your preferences and let our smart algorithm find the highest-rated food combos near you, perfectly tailored to your budget.</p>
+    </section>
+
+    <!-- Filter Section (Input Card) -->
+    <section class="filters">
+        <div class="filter-card">
+            <div class="input-group">
+                <label for="budget">Budget (INR)</label>
+                <input type="number" id="budget" placeholder="e.g. 500" min="50">
+            </div>
+            <div class="input-group">
+                <label for="type">Food Preference</label>
+                <select id="type">
+                    <option value="All">All Types</option>
+                    <option value="Veg">Pure Veg</option>
+                    <option value="Non-Veg">Non-Veg</option>
+                    <option value="Dessert">Dessert</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label for="distance">Max Distance (km): <span id="distVal">10</span></label>
+                <input type="range" id="distance" min="1" max="50" value="10">
+            </div>
+            <button class="btn-primary" id="findBtn">
+                <i class="fas fa-search"></i> Find Best Combo
+            </button>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-container" id="recommendations">
+        <div class="section-header">
+            <h2>Top Recommendations</h2>
+            <div class="view-controls">
+                <button class="view-btn active" id="gridViewBtn" title="Grid View">
+                    <i class="fas fa-th-large"></i>
+                </button>
+                <button class="view-btn" id="tableViewBtn" title="Table View">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader-container" id="loader">
+            <span class="loader"></span>
+            <p style="margin-top: 1rem; color: var(--text-secondary);">Analyzing restaurants...</p>
+        </div>
+
+        <!-- Cards View -->
+        <div class="results-grid" id="resultsGrid">
+            <!-- Dynamic Cards Inserted Here -->
+        </div>
+
+        <!-- Table View -->
+        <div class="table-container" id="resultsTable">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Restaurant</th>
+                        <th>Distance</th>
+                        <th>Avg Price</th>
+                        <th>Rating</th>
+                        <th>Best Combo</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dynamic Rows Inserted Here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- No Results -->
+        <div class="no-results" id="noResults">
+            <i class="fas fa-utensils-slash fa-3x" style="color: var(--text-secondary); margin-bottom: 1rem;"></i>
+            <h3>No matches found</h3>
+            <p>Try increasing your budget or distance range.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="hero" id="about" style="background: none; border-top: 1px solid var(--border);">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2>About this Project</h2>
+            <p style="margin-top: 1.5rem;">This Smart Food Combo Recommender is a startup-grade solution designed to help food enthusiasts find the best value for their money. We use a proprietary scoring algorithm that handles budget constraints while prioritizing customer satisfaction and proximity.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">SmartFood.</div>
+            <p class="footer-desc">Crafted with ❤️ for food lovers. A premium portfolio project showcasing modern web engineering.</p>
+            <div style="display: flex; justify-content: center; gap: 1.5rem; font-size: 1.5rem;">
+                <a href="#" style="color: var(--text-secondary);"><i class="fab fa-github"></i></a>
+                <a href="#" style="color: var(--text-secondary);"><i class="fab fa-linkedin"></i></a>
+                <a href="#" style="color: var(--text-secondary);"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
